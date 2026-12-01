@@ -71,11 +71,11 @@ def unroll(node, limit=200):
 #     |  1 <= s.length <= 10^5 ; s[i] is a printable ascii character.
 # ====================================================================
 def reverseString(s):
-    i, j = 0, len(s)-1
-    while i<j:
-        s[i], s[j] = s[j], s[i]
-        i += 1
-        j -= 1
+    left, right = 0, len(s)-1
+    while left<right:
+        s[left], s[right] = s[right], s[left]
+        left += 1
+        right -= 1
 
 
 # ====================================================================
@@ -94,7 +94,17 @@ def reverseString(s):
 #     |  Required: O(1) extra space -- do not build a cleaned copy.
 # ====================================================================
 def isPalindrome(s):
-    pass
+    i,j = 0, len(s)-1
+    while i<j:
+        while i<j and not s[i].isalnum():
+            i += 1
+        while i<j and not s[j].isalnum():
+            j -= 1
+        if s[i].lower() != s[j].lower():
+            return False
+        i += 1
+        j -= 1
+    return True
 
 
 # ====================================================================
@@ -114,7 +124,12 @@ def isPalindrome(s):
 #     |  (Keep the survivors in their original order.)
 # ====================================================================
 def removeElement(nums, val):
-    pass
+    k = 0
+    for i in range(len(nums)):
+        if nums[i] != val:
+            nums[k] = nums[i]
+            k += 1
+    return k
 
 
 # ====================================================================
@@ -280,13 +295,16 @@ PROBLEMS = [
         ("order kept", lambda f: inplace(f, [0, -1, 0, -2, 5]), [-1, -2, 5, 0, 0]),
         ("returns None", lambda f: f([0, 1]), None),
     ]),
+    # "You can return the answer in any order" -- so [1,0] is as valid
+    # as [0,1]. sorted() here is the MARKER being permissive, not a hint.
     ("5  LC 1    twoSum", lambda: twoSum, [
-        ("[2,7,11,15] t9", lambda f: f([2, 7, 11, 15], 9), [0, 1]),
-        ("[3,2,4] t6", lambda f: f([3, 2, 4], 6), [1, 2]),
-        ("[3,3] t6", lambda f: f([3, 3], 6), [0, 1]),
-        ("negatives", lambda f: f([-3, 4, 3, 90], 0), [0, 2]),
-        ("negative target", lambda f: f([5, -2, -4], -6), [1, 2]),
-        ("last pair", lambda f: f([1, 5, 2, 8], 10), [2, 3]),
+        ("[2,7,11,15] t9", lambda f: sorted(f([2, 7, 11, 15], 9)), [0, 1]),
+        ("[3,2,4] t6", lambda f: sorted(f([3, 2, 4], 6)), [1, 2]),
+        ("[3,3] t6", lambda f: sorted(f([3, 3], 6)), [0, 1]),
+        ("negatives", lambda f: sorted(f([-3, 4, 3, 90], 0)), [0, 2]),
+        ("negative target", lambda f: sorted(f([5, -2, -4], -6)), [1, 2]),
+        ("last pair", lambda f: sorted(f([1, 5, 2, 8], 10)), [2, 3]),
+        ("no reused index", lambda f: (lambda r: r[0] != r[1])(f([3, 3], 6)), True),
     ]),
     ("6  LC 217  containsDuplicate", lambda: containsDuplicate, [
         ("[1,2,3,1]", lambda f: f([1, 2, 3, 1]), True),

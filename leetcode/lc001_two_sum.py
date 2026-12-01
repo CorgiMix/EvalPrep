@@ -163,7 +163,7 @@ def solve(nums, target):
         # CHECK before INSERT: `seen` therefore holds only strictly
         # earlier indices, so an element can never pair with itself.
         if need in seen:
-            return [seen[need], i]
+            return [seen[need], ]
         seen[n] = i
     return []                        # unreachable: one solution guaranteed
 
